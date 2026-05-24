@@ -1,4 +1,4 @@
-const CACHE_NAME = 'parking-calc-cache-v3';
+const CACHE_NAME = 'parking-calc-cache-v4';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -13,23 +13,22 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Only cache GET requests
-  if (event.request.method !== 'GET') {
-    return;
-  }
-  
-  // Do not cache API responses (we want to ensure fresh auth states)
-  if (event.request.url.includes('/api/')) {
+  if (event.request.method !== 'GET') return;
+  if (event.request.url.includes('/api/')) return;
+
+  // Always fetch HTML fresh — never serve stale index.html from cache
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match('/'))
+    );
     return;
   }
 
+  // Cache-first for versioned assets (JS, CSS, images)
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
+      if (cachedResponse) return cachedResponse;
       return fetch(event.request).then((response) => {
-        // Cache valid responses for assets
         if (response && response.status === 200 && response.type === 'basic') {
           const responseToCache = response.clone();
           caches.open(CACHE_NAME).then((cache) => {
@@ -37,11 +36,6 @@ self.addEventListener('fetch', (event) => {
           });
         }
         return response;
-      }).catch(() => {
-        // Fallback for document navigation requests to serve index.html when offline
-        if (event.request.mode === 'navigate') {
-          return caches.match('/');
-        }
       });
     })
   );
