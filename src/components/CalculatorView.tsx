@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Clock, CheckCircle2, Globe, Home, ChevronDown, Lock, Info } from 'lucide-react';
+import racvLogo from '../assets/racv-logo.png';
 import { Rates, CalcMode, MemberType } from '../types';
 import { calculateCharge, CalculationResult } from '../lib/calculator';
 import { cn } from '../lib/utils';
@@ -115,7 +116,7 @@ export default function CalculatorView() {
       {/* Header */}
       <div className="text-center mb-[28px] w-full">
         <div className="flex justify-center mb-[16px]">
-          <img src="/racv-logo.png" alt="RACV Club" className="w-[200px] h-auto" />
+          <img src={racvLogo} alt="RACV Club" className="w-[200px] h-auto" />
         </div>
         <h1 className="font-display text-[26px] font-semibold leading-[1.2] mb-[4px] tracking-[0.04em]">
           Parking <span className="text-brand-gold">Calculator</span>
