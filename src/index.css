@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ── Backgrounds & surfaces ── */
+  --color-brand-bg: #F8F6F2;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-surface2: #F2EFE8;
+  --color-brand-border: #E2DDD3;
+
+  /* ── Brand gold (primary) ── */
+  --color-brand-gold: #C3A262;
+  --color-brand-gold-mid: #D4B47A;
+  --color-brand-gold-light: #F6E9D1;
+  --color-brand-gold-dim: rgba(195,162,98,0.10);
+
+  /* ── Text ── */
+  --color-brand-text: #191919;
+  --color-brand-text-muted: #6B6456;
+
+  /* ── Green (In House / short stay) ── */
+  --color-brand-green: #00382F;
+  --color-brand-green-bg: #E1EEE2;
+  --color-brand-green-border: #7AAB8A;
+
+  /* ── Amber (standard stay warnings) ── */
+  --color-brand-amber: #7A5200;
+  --color-brand-amber-bg: #FDF6E8;
+  --color-brand-amber-border: #C3A262;
+
+  /* ── Red (errors / extended) ── */
+  --color-brand-red: #9A1F10;
+  --color-brand-red-bg: #FDF0EE;
+  --color-brand-red-border: #E09080;
+
+  /* ── Blue (Non-Member) ── */
+  --color-brand-blue: #0C3355;
+  --color-brand-blue-bg: #DFEAF2;
+  --color-brand-blue-border: rgba(12,51,85,0.35);
+
+  /* ── Typography ── */
+  --font-display: 'Poppins', sans-serif;
+  --font-sans: 'Arial', sans-serif;
+  --font-serif: 'PT Serif', serif;
+
+  --radius-xl: 14px;
+  --shadow-custom: 0 1px 10px rgba(25,25,25,.06), 0 4px 16px rgba(25,25,25,.04);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+input[type="date"], input[type="time"] {
+  -webkit-appearance: none;
+  color-scheme: light;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--color-brand-border); border-radius: 4px; }
